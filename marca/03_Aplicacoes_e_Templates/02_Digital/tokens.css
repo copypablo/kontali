@@ -1,0 +1,4 @@
+@font-face{font-family:Inter;src:url("Inter-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url("Inter-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{--kontali-petroleo:#102F32;--kontali-menta:#54E6AE;--kontali-jade:#007359;--kontali-offwhite:#F3F2EB;--kontali-linho:#F4F6EF;--kontali-branco:#FFFFFF;--kontali-verde-icone:#103D3C;--kontali-texto-secundario:#526765;--kontali-borda:#D5DDD5;--kontali-font:Inter,Arial,sans-serif;--kontali-radius:12px;--kontali-space:8px;}
+body{font-family:var(--kontali-font);color:var(--kontali-petroleo);background:var(--kontali-offwhite);}
