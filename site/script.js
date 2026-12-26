@@ -1,96 +1,49 @@
 {
 const $ = id => document.getElementById(id);
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
 
-// Abertura: os mesmos 58 pontos saem da bagunça e formam três colunas.
-const grupos = [[24, 'Já entrou', 'R$ 24 mil'], [16, 'Falta receber', 'R$ 16 mil'], [18, 'Contas do mês', 'R$ 18 mil']];
-const palco = $('palco'), clareza = $('clareza');
-let semente = 7;
-const acaso = () => (semente = semente * 16807 % 2147483647) / 2147483647;
-const pontos = grupos.flatMap(([n], g) => Array.from({ length: n }, (_, i) => ({ g, i, x: acaso(), y: acaso(), e: .5 + acaso() * 1.1 })));
-let geo = [];
-
-function medir() {
-  const L = palco.clientWidth, A = palco.clientHeight, estreito = L < 700;
-  const larg = Math.min(L * .9, 1240), col = larg / 3, x0 = (L - larg) / 2, teto = 96;
-  const base = A - (estreito ? 170 : 176), porLinha = estreito ? 4 : 6;
-  const linhas = Math.ceil(24 / porLinha);
-  const passo = Math.min((base - teto) / linhas, col * .86 / porLinha), r = passo * .4;
-  geo = pontos.map(p => ({
-    ...p, r,
-    ax: 20 + p.x * (L - 40), ay: 96 + p.y * (A - 200),
-    bx: x0 + p.g * col + r + (p.i % porLinha) * passo, by: base - r - Math.floor(p.i / porLinha) * passo
-  }));
-  const f = estreito ? 24 : Math.min(54, col * .16);
-  const rotulos = grupos.map(([, a, b], g) => `<text x="${x0 + g * col}" y="${base + f + 12}" font-size="${f}" font-weight="300" letter-spacing="${-f * .045}">${b}</text><text x="${x0 + g * col}" y="${base + f + 38}" font-size="${estreito ? 14 : 16}">${a}</text>`).join('');
-  const cor = (p, claro) => claro ? (p.g === 0 ? '#102F32' : p.g === 1 ? '#fff' : '#007359') : (p.g === 1 ? '#fff' : '#54E6AE');
-  for (const [id, claro] of [['antes', 0], ['depois', 1]]) {
-    $(id).setAttribute('viewBox', `0 0 ${L} ${A}`);
-    $(id).innerHTML = geo.map(p => `<circle r="${r}" fill="${cor(p, claro)}"/>`).join('') + (claro ? rotulos : '');
-  }
-  mover();
-}
-function mover() {
-  const t = clareza.value / 100, s = t * t * (3 - 2 * t);
-  const a = $('antes').children, b = $('depois').children;
-  geo.forEach((p, i) => {
-    const e = p.e + (1 - p.e) * s;
-    const m = `translate(${p.ax + (p.bx - p.ax) * s} ${p.ay + (p.by - p.ay) * s}) scale(${e})`;
-    a[i].setAttribute('transform', m); b[i].setAttribute('transform', m);
-  });
-  $('claro').style.clipPath = `inset(0 ${100 - t * 100}% 0 0)`;
-  clareza.style.color = t > .5 ? '#102F32' : '#fff';
-  clareza.style.setProperty('--bola', t > .5 ? '#102F32' : '#fff');
-}
-let animando = false;
-clareza.addEventListener('input', () => { animando = false; mover(); });
-clareza.addEventListener('pointerdown', () => { animando = false; });
-const roPalco = new ResizeObserver(medir);
-medir(); roPalco.observe(palco);
-if (!calmo) {
-  animando = true; clareza.value = 0; mover();
-  let ini;
-  const quadro = agora => {
-    if (!animando) return;
-    ini ??= agora + 700;
-    const k = Math.min(1, Math.max(0, (agora - ini) / 2600));
-    clareza.value = 100 * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2); mover();
-    if (k < 1) requestAnimationFrame(quadro); else animando = false;
+// O ponto final do título cresce com a rolagem até ocupar a tela.
+// Sem movimento (preferência do sistema), as duas telas aparecem uma abaixo da outra.
+const abre = $('inicio'), cena = abre.firstElementChild, verde = $('verde'), ponto = $('ponto');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  abre.classList.add('vivo');
+  let x, y, r0, r1, pedido;
+  const mover = () => {
+    pedido = 0;
+    const k = Math.min(1, Math.max(0, -abre.getBoundingClientRect().top / ((abre.offsetHeight - cena.offsetHeight) * .72)));
+    verde.style.clipPath = `circle(${r0 + (r1 - r0) * k ** 2.4}px at ${x}px ${y}px)`;
+    verde.firstElementChild.style.opacity = Math.min(1, Math.max(0, (k - .7) / .25));
   };
-  requestAnimationFrame(quadro);
+  const medir = () => {
+    const c = cena.getBoundingClientRect(), p = ponto.getBoundingClientRect();
+    r0 = p.width / 2; x = p.left - c.left + r0; y = p.top - c.top + r0;
+    r1 = Math.hypot(Math.max(x, c.width - x), Math.max(y, c.height - y)) + 2;
+    mover();
+  };
+  addEventListener('scroll', () => { pedido ||= requestAnimationFrame(mover); }, { passive: true });
+  const ro = new ResizeObserver(medir);
+  ro.observe(cena); medir();
+  document.fonts?.ready.then(medir);
 }
 
-// Simulador de venda parcelada
-function simular() {
-  const v = +$('venda').value, n = +$('parc').value, c = +$('contas').value, p = v / n, d = p - c;
-  $('o-venda').textContent = brl(v); $('o-parc').textContent = n === 1 ? 'À vista' : n + ' vezes'; $('o-contas').textContent = brl(c);
-  $('r-venda').textContent = brl(v); $('r-entra').textContent = brl(p);
-  const topo = Math.max(p, c) * 1.12;
-  $('linha').style.bottom = 100 * c / topo + '%';
-  $('meses').innerHTML = Array.from({ length: n }, () => `<i style="height:${Math.max(1, 100 * p / topo)}%"></i>`).join('');
-  $('fim').textContent = n === 1 ? '' : 'Mês ' + n;
-  $('fala').textContent = Math.round(d) < 0
-    ? `Para as contas deste mês, ainda faltam ${brl(-d)}.`
-    : `As contas deste mês cabem, com folga de ${brl(d)}.`;
-}
-for (const id of ['venda', 'parc', 'contas']) $(id).addEventListener('input', simular);
+// Dúvida escolhida: troca o painel e já prepara a mensagem.
+const assunto = $('assunto');
+const escolher = k => {
+  if (!$('q-' + k)) return;
+  $('q-' + k).checked = true;
+  document.querySelectorAll('[data-p]').forEach(u => { u.hidden = u.dataset.p !== k; });
+};
+document.querySelectorAll('[name=q]').forEach(i => i.addEventListener('change', () => { escolher(i.value); assunto.value = i.value; }));
 
-// Conversa
-document.querySelectorAll('[data-m]').forEach(a => a.addEventListener('click', () => { $('m-' + a.dataset.m).checked = true; }));
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
-  const m = document.querySelector('[name=m]:checked').value, t = $('texto').value.trim();
-  const msg = `Olá, Kontali! Meu momento: ${m.toLowerCase()}.${t ? ' ' + t : ''}`;
+  const msg = `Olá, Kontali. Quero entender ${assunto.selectedOptions[0].textContent}.`;
   try { await navigator.clipboard.writeText(msg); $('aviso').textContent = 'Mensagem copiada. Agora é só colar no direct.'; }
   catch { $('aviso').textContent = 'Não deu para copiar. Sua mensagem: ' + msg; }
 });
 
-// Na prévia do Claude, preserva o que foi preenchido quando uma nova versão é publicada.
-const campos = ['venda', 'parc', 'contas', 'texto'];
+// Na prévia do Claude, mantém as escolhas quando uma nova versão é publicada.
 const hot = self.claude?.hot;
-hot?.snapshot?.(() => ({ v: campos.map(i => $(i).value), m: document.querySelector('[name=m]:checked').id }));
-const voltar = d => { d?.v?.forEach((v, i) => { $(campos[i]).value = v; }); if (d?.m && $(d.m)) $(d.m).checked = true; simular(); };
-simular();
+hot?.snapshot?.(() => ({ q: document.querySelector('[name=q]:checked').value, a: assunto.value }));
+const voltar = d => { if (d?.q) escolher(d.q); if (d?.a) assunto.value = d.a; };
 hot?.ready ? hot.ready(voltar) : voltar(hot?.data);
 }
