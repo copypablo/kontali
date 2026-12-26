@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Site da Kontali</title>
+<meta name="claude:search" content="Site institucional da Kontali, uma contabilidade. A pessoa arrasta um controle que transforma pontos espalhados em um mês organizado, simula vendas parceladas, escolhe o momento da empresa e prepara uma mensagem. Visual limpo em petróleo, menta e off-white.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tecnologia para simplificar a rotina. Pessoas para compreender as decisões que fazem sua empresa crescer.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo"><div>
+<a href="#inicio" aria-label="Kontali, início"><img src="img/Kontali_horizontal_principal.svg" alt="Kontali"></a>
+<nav aria-label="Principal"><a href="#modelo">Modelo</a><a href="#conta">Faça a conta</a><a href="#momentos">Seu momento</a><a href="#duvidas">Dúvidas</a><a class="bt" href="#conversa">Vamos conversar</a></nav>
+</div></header>
+<main id="conteudo">
+<section class="abre" id="inicio">
+<div class="dentro">
+<h1>Contabilidade para quem pensa à frente.</h1>
+<div class="sub"><p>Tecnologia para simplificar a rotina. Pessoas para compreender as decisões que fazem sua empresa crescer.</p><a class="bt" href="#modelo">Conheça nosso modelo</a></div>
+</div>
+<div class="palco escuro" id="palco">
+<svg id="antes" aria-hidden="true"></svg><p class="leg escurol">Tudo o que aconteceu no mês.<br>Cada ponto vale R$ 1 mil.</p>
+<div class="claro" id="claro"><svg id="depois" role="img" aria-label="Exemplo ilustrativo: já entraram 24 mil reais, faltam receber 16 mil e as contas do mês somam 18 mil."></svg><p class="leg">O mesmo mês, organizado.<br>Exemplo ilustrativo. Arraste para comparar.</p></div>
+<div class="controle"><input type="range" id="clareza" min="0" max="100" value="100" aria-label="Da bagunça à clareza"></div>
+</div>
+</section>
+
+<section class="modelo" id="modelo">
+<img src="img/conversa.jpg" alt="Duas mulheres conversam à mesa em um escritório com plantas">
+<div><h2>Digital na rotina.<br>Humana nas decisões.</h2>
+<div class="par">
+<div><h3>A tecnologia ajuda a</h3><ul><li>Organizar dados</li><li>Sinalizar o que falta</li><li>Comparar cenários</li></ul></div>
+<div><h3>As pessoas cuidam de</h3><ul><li>Entender o contexto</li><li>Conferir a análise</li><li>Explicar as opções</li></ul></div>
+</div></div>
+</section>
+
+<section class="conta" id="conta"><div class="dentro">
+<div><h2>Vendeu.<br>Já recebeu?</h2><p>Mova os controles e veja quanto de uma venda parcelada chega a tempo de pagar as contas deste mês.</p>
+<label class="campo"><span>Valor da venda<output id="o-venda"></output></span><input type="range" id="venda" min="1000" max="60000" step="1000" value="12000"></label>
+<label class="campo"><span>Parcelas<output id="o-parc"></output></span><input type="range" id="parc" min="1" max="12" value="4"></label>
+<label class="campo"><span>Contas deste mês<output id="o-contas"></output></span><input type="range" id="contas" min="0" max="40000" step="500" value="8000"></label></div>
+<div class="res"><div class="duo"><div>Você vendeu<b id="r-venda"></b></div><div>Entra neste mês<b id="r-entra"></b></div></div>
+<div class="meses" aria-hidden="true"><div id="meses"></div><p id="linha"><span>Contas do mês</span></p></div><div class="eixo"><span>Este mês</span><span id="fim"></span></div>
+<p class="fala" id="fala" aria-live="polite"></p><p class="nota">Simulação simples: parcelas iguais, a primeira neste mês, sem taxas, impostos ou outras vendas.</p></div>
+</div></section>
+
+<section class="momentos escuro" id="momentos"><div class="dentro">
+<h2>Em que momento sua empresa está?</h2><p>Cada fase traz perguntas diferentes. A conversa começa pelas suas.</p>
+<details name="momento"><summary>Estou começando</summary><div class="mdentro"><ul><li>O que preciso definir antes de abrir a empresa?</li><li>Quais responsabilidades passam a ser minhas?</li><li>Que rotina vale criar desde o primeiro mês?</li></ul><a class="bt" href="#conversa" data-m="comecando">Conversar sobre isso</a></div></details><details name="momento" open><summary>Já tenho uma empresa</summary><div class="mdentro"><ul><li>Quanto do que vendi já entrou no caixa?</li><li>Quais informações sempre faltam no fim do mês?</li><li>O que vence antes de o cliente pagar?</li></ul><a class="bt" href="#conversa" data-m="operando">Conversar sobre isso</a></div></details><details name="momento"><summary>Quero crescer</summary><div class="mdentro"><ul><li>A nova contratação cabe em um mês fraco?</li><li>Abro outra unidade agora ou espero?</li><li>O que muda se o faturamento subir?</li></ul><a class="bt" href="#conversa" data-m="crescendo">Conversar sobre isso</a></div></details><details name="momento"><summary>Penso em trocar de contador</summary><div class="mdentro"><ul><li>O que funciona hoje e o que precisa melhorar?</li><li>O que diz o contrato atual sobre a saída?</li><li>Quais documentos preciso reunir?</li></ul><a class="bt" href="#conversa" data-m="trocando">Conversar sobre isso</a></div></details>
+</div></section>
+
+<section id="caminho"><div class="dentro"><h2>Da dúvida ao próximo passo.</h2><ol class="passos"><li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50V1A49 49 0 0 1 99 50Z" fill="#54E6AE"/><circle cx="50" cy="50" r="49" fill="none" stroke="#102F32" stroke-width="1.5"/></svg><h3>Entender</h3><p>Seus objetivos e o contexto da empresa vêm primeiro.</p></li><li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50V1A49 49 0 0 1 50 99Z" fill="#54E6AE"/><circle cx="50" cy="50" r="49" fill="none" stroke="#102F32" stroke-width="1.5"/></svg><h3>Organizar</h3><p>As informações ganham lugar e as pendências ficam visíveis.</p></li><li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50V1A49 49 0 1 1 1 50Z" fill="#54E6AE"/><circle cx="50" cy="50" r="49" fill="none" stroke="#102F32" stroke-width="1.5"/></svg><h3>Analisar</h3><p>Ferramentas ajudam a comparar. Um profissional revisa.</p></li><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#54E6AE"/><circle cx="50" cy="50" r="49" fill="none" stroke="#102F32" stroke-width="1.5"/></svg><h3>Orientar</h3><p>Você vê opções, riscos e o próximo passo.</p></li></ol></div></section>
+
+<section class="duvidas" id="duvidas"><div class="dentro"><h2>Dúvidas comuns</h2><div><details><summary>A inteligência artificial substitui o contador?</summary><p>Não. A IA pode apoiar a organização e a análise preliminar. Entender o contexto, validar tecnicamente e orientar continuam sob responsabilidade humana.</p></details><details><summary>O atendimento é todo online?</summary><p>O modelo prioriza o digital. Canais, etapas e horários são combinados com a equipe no começo da conversa.</p></details><details><summary>Quanto custa?</summary><p>Depende do escopo e do perfil da empresa. Primeiro entendemos o seu momento, depois a equipe prepara uma proposta.</p></details><details><summary>Já tenho contador. Preciso trocar?</summary><p>Não necessariamente. Antes de pensar em trocar, vale entender o que funciona hoje e o que você gostaria de melhorar.</p></details><details><summary>Vou pagar menos impostos?</summary><p>Não dá para garantir economia sem analisar documentos e regras aplicáveis. Quando a análise fizer parte do escopo, um profissional responsável avalia as alternativas permitidas.</p></details><details><summary>Como envio documentos?</summary><p>Somente pelo canal que a equipe confirmar com você. Não envie senhas, códigos de acesso ou documentos sensíveis por mensagem.</p></details></div></div></section>
+
+<section class="conversa" id="conversa"><div class="dentro">
+<form id="form"><h2>Qual decisão está na sua mesa?</h2>
+<fieldset><legend>Seu momento</legend><label><input type="radio" name="m" id="m-comecando" value="Estou começando"><span>Estou começando</span></label><label><input type="radio" name="m" id="m-operando" value="Já tenho uma empresa" checked><span>Já tenho uma empresa</span></label><label><input type="radio" name="m" id="m-crescendo" value="Quero crescer"><span>Quero crescer</span></label><label><input type="radio" name="m" id="m-trocando" value="Penso em trocar de contador"><span>Penso em trocar de contador</span></label></fieldset>
+<label class="rot" for="texto">Conte em uma frase</label><textarea id="texto" maxlength="400" placeholder="Ex.: quero contratar e não sei se cabe no caixa"></textarea>
+<div class="acoes"><button class="bt" type="submit">Copiar mensagem</button><a class="bt leve" href="https://ig.me/m/kontalioficial" target="_blank" rel="noopener">Abrir o Instagram da Kontali</a></div>
+<p id="aviso" role="status"></p>
+<small>Cole a mensagem no direct de @kontalioficial. Não inclua senhas, documentos ou dados sensíveis.</small></form>
+<img src="img/mulher.webp" alt="">
+</div></section>
+</main>
+<footer><div class="dentro"><div><img src="img/Kontali_horizontal_negativa.svg" alt="Kontali"><p>Contabilidade Inteligente<br>@kontalioficial</p></div>
+<p>Razão social: [a confirmar]<br>CNPJ: [a confirmar]<br>Responsável técnico e registro: [a confirmar]</p></div></footer>
+<script src="script.js"></script>
+</body></html>

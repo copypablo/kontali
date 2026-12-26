@@ -1,6 +1,6 @@
 # Kontali
 
-Repositório da marca Kontali (Contabilidade Inteligente, @kontalioficial). Hoje contém a base de conhecimento e os ativos de marca; ainda não há código de aplicação.
+Repositório da marca Kontali (Contabilidade Inteligente, @kontalioficial). Hoje contém a base de conhecimento, os ativos de marca, os carrosséis (`conteudo/instagram`) e a proposta de site (`site/`).
 
 Trabalhe em português do Brasil. Antes de produzir algo, leia o documento do tema:
 
