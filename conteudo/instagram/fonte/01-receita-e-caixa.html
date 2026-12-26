@@ -1,0 +1,39 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="../../../marca/03_Aplicacoes_e_Templates/02_Digital/tokens.css"><style>
+@font-face{font-family:Inter;src:url(inter-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:Inter;src:url(inter-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(inter-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0}body{font-family:var(--kontali-font)}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;--bg:var(--kontali-offwhite);--fg:var(--kontali-petroleo);--hi:var(--kontali-jade);--ln:#102F3238;background:var(--bg);color:var(--fg)}
+.pet{--bg:var(--kontali-petroleo);--fg:#fff;--hi:var(--kontali-menta);--ln:#ffffff40}
+.menta{--bg:var(--kontali-menta);--hi:var(--kontali-petroleo);--ln:#102F3250}
+.s>*{position:absolute}.art{inset:0}
+.logo{left:84px;top:84px;height:48px}.tag{right:84px;top:94px;font-size:28px}
+h2{left:84px;width:912px;font-weight:300;font-size:104px;line-height:1.08;letter-spacing:-.04em}h2 b,.big b{font-weight:300;color:var(--hi)}
+p{left:84px;width:800px;font-size:42px;line-height:1.42;letter-spacing:-.012em}
+.bar{left:84px;top:1246px;width:760px;height:2px;background:var(--ln)}.bar i{position:absolute;left:0;top:-1px;height:4px;background:var(--hi)}.bar i:after{content:"";position:absolute;right:-8px;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--hi)}
+.n{right:84px;top:1229px;font-size:28px;font-variant-numeric:tabular-nums}
+svg text{font-family:Inter}
+</style><body></body><script>
+const L=v=>`../../../marca/01_Logotipos/horizontal/Kontali_horizontal_${v}.svg`,N=6;
+const S=(i,t,c)=>`<section class="s ${t}">${c}<img class="logo" src="${L(t=='pet'?'negativa':'principal')}"><span class="tag">Na prática</span><div class="bar"><i style="width:${i/N*100}%"></i></div><span class="n">0${i} / 0${N}</span></section>`;
+const pie=(x,y,r,c)=>`<path d="M${x} ${y}V${y-r}A${r} ${r} 0 0 1 ${x+r} ${y}Z" fill="${c}"/>`;
+const J='#007359',M='#54E6AE',P='#102F32';
+// gráfico
+const X=i=>84+i*234,W=210,H=v=>v/12000*330;
+const chart=`<svg class="art" viewBox="0 0 1080 1350">
+<text x="84" y="500" font-size="32" font-weight="500" fill="${P}">Receita</text>
+<rect x="${X(0)}" y="526" width="${W}" height="${H(12000)}" fill="${J}"/><text x="${X(0)+W/2}" y="${526+H(12000)/2+13}" text-anchor="middle" font-size="38" font-weight="500" fill="#fff">R$ 12 mil</text>
+<path d="M84 857H996" stroke="${P}" stroke-width="2"/>
+<text x="84" y="960" font-size="32" font-weight="500" fill="${P}">Caixa</text>
+${[0,1,2,3].map(i=>`<rect x="${X(i)}" y="984" width="${W}" height="${H(3000)}" fill="${P}"/><text x="${X(i)+W/2}" y="1038" text-anchor="middle" font-size="34" font-weight="500" fill="#fff">R$ 3 mil</text><text x="${X(i)+W/2}" y="1116" text-anchor="middle" font-size="30" fill="${P}">Mês ${i+1}</text>`).join('')}
+${[1,2,3].map(i=>`<text x="${X(i)+W/2}" y="836" text-anchor="middle" font-size="34" fill="#526765">R$ 0</text>`).join('')}
+<path d="M84 ${984+H(3000)}H996" stroke="${P}" stroke-width="2"/>
+<text x="84" y="1184" font-size="28" fill="#526765">Exemplo ilustrativo, sem juros, com a 1ª parcela paga no mês 1.</text></svg>`;
+document.body.innerHTML=[
+S(1,'pet',`<svg class="art" viewBox="0 0 1080 1350"><circle cx="294" cy="460" r="210" fill="${M}"/><circle cx="786" cy="460" r="209" fill="none" stroke="${M}" stroke-width="2.5"/>${pie(786,460,210,M)}</svg><h2 style="top:760px;font-size:136px;line-height:1.04">Vendeu.<br><b>Já recebeu?</b></h2><p style="top:1090px">Receita e caixa não são a mesma coisa.</p>`),
+S(2,'',`<svg class="art" viewBox="0 0 1080 1350"><circle cx="766" cy="950" r="230" fill="${J}"/></svg><h2 style="top:226px">Receita é o que<br>a empresa <b>vendeu.</b></h2><p style="top:500px;width:850px">Ela conta quando o produto é entregue ou o serviço é prestado, mesmo que o cliente pague depois.</p>`),
+S(3,'pet',`<svg class="art" viewBox="0 0 1080 1350"><circle cx="766" cy="950" r="229" fill="none" stroke="${M}" stroke-width="2.5"/>${pie(766,950,230,M)}</svg><h2 style="top:226px">Caixa é o que<br>já <b>entrou na conta.</b></h2><p style="top:500px;width:850px">É com esse dinheiro que você paga fornecedor, salário e imposto.</p>`),
+S(4,'',`${chart}<h2 style="top:206px;font-size:76px">Uma venda de R$ 12 mil,<br><b>paga em 4 parcelas.</b></h2>`),
+S(5,'menta',`<h2 style="top:400px;font-size:116px;line-height:1.06">Dá para ter lucro<br>e faltar dinheiro<br>na conta.</h2><p style="top:850px;width:820px">A venda já entrou no resultado.<br>O boleto depende do saldo.</p>`),
+S(6,'pet',`<h2 style="top:226px">Três perguntas<br><b>para todo mês</b></h2><svg class="art" viewBox="0 0 1080 1350">${['Quanto a empresa vendeu?','Quanto entrou na conta?','Quanto falta receber, e quando?'].map((q,i)=>{const y=600+i*150,r=30;return `<path d="M84 ${y-75}H996" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>${i==0?`<circle cx="114" cy="${y}" r="30" fill="${M}"/>`:`<circle cx="114" cy="${y}" r="29" fill="none" stroke="${M}" stroke-width="2.5"/>`+(i==1?pie(114,y,30,M):`<path d="M114 ${y}V${y-30}A30 30 0 1 0 144 ${y}Z" fill="${M}"/>`)}<text x="180" y="${y+15}" font-size="44" font-weight="300" letter-spacing="-.5" fill="#fff">${q}</text>`}).join('')}<path d="M84 975H996" stroke="#fff" stroke-opacity=".28" stroke-width="2"/></svg><p style="top:1060px;color:var(--hi);font-weight:500">Salve para consultar no fechamento.</p>`)
+].join('')</script></html>
