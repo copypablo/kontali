@@ -70,6 +70,17 @@ A Kontali fala como um profissional **próximo, claro, seguro e contemporâneo**
 - **Métricas:** salvamentos, conversas qualificadas, clareza percebida e leads compatíveis com o escopo.
 - **Tema fiscal ou jurídico:** validar vigência e fontes com o profissional responsável antes de publicar.
 
+### Carrosséis do Instagram
+
+**Status: Diretriz** (definida pelo cliente em dezembro de 2026)
+
+- **Temas prioritários das próximas criações:** dicas contábeis, reforma tributária e assuntos relacionados.
+- **Uma estrutura por carrossel.** Cada peça nasce de um conceito visual ligado ao tema. Não repetir a mesma solução gráfica entre carrosséis; o fio contínuo é exclusivo do carrossel 01.
+- **O que se mantém:** logotipo, paleta, Inter, 1080 × 1350 px, margem de 84 px e acabamento minimalista.
+- **Reforma tributária:** pesquisar a regra vigente em fonte oficial na data da criação, citar a fonte na legenda e validar com o profissional responsável.
+
+Conceitos já usados: 01 fio e cartões; 02 conversa em balões; 03 cupom e gráficos em tela cheia; 04 só tipografia; 05 pasta com abas; 06 divisão de cor que avança.
+
 ## Perguntas frequentes
 
 **Status: Proposta.** Respostas-modelo, a adequar ao caso.
